@@ -80,7 +80,7 @@
     box-shadow: 0 8px 32px rgba(0, 0, 0, .35);
   }
 
-  .sidebar-card {
+  .sidebar-sticky {
     position: sticky;
     top: 2rem;
   }
@@ -369,11 +369,11 @@
   }
 
   @media (max-width: 991.98px) {
-    .sidebar-card {
+    .sidebar-sticky {
       position: static;
     }
   }
 
-  #qr{
+  .qr {
 height: 150px;
   }

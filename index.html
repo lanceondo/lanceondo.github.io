@@ -22,6 +22,7 @@
     <div class="row g-4">
 
       <aside class="col-12 col-lg-4 col-xl-3">
+        <div class="sidebar-sticky">
         <div class="glass-panel sidebar-card p-4 text-center">
           <div class="avatar-wrap mb-3">
             <div class="orbit-ring"></div>
@@ -62,6 +63,7 @@
         <footer class="site-footer text-center mt-3 d-none d-lg-block">
           © 2026 Lance Gabriel Ondo
         </footer>
+        </div>
       </aside>
 
       <main class="col-12 col-lg-8 col-xl-9">
@@ -151,104 +153,7 @@
           <div class="tab-pane fade" id="portfolio" role="tabpanel" aria-labelledby="portfolio-tab">
             <div class="glass-panel content-card p-4 p-md-5">
               <h2 class="section-title">Portfolio</h2>
-              <div class="row g-4 mt-1">
-
-                <div class="col-12 col-md-6">
-                  <div class="glass-panel project-card p-4">
-                    <p class="info-label mb-2">Portfolio</p>
-                    <h3 class="h5 project-title">Personal Portfolio Website</h3>
-                    <p class="muted">
-                      The site you're looking at right now built with Bootstrap 5 and a custom
-                      glassmorphism interface.
-                    </p>
-                    <div class="d-flex flex-wrap gap-2 mb-3">
-                      <span class="tag">Bootstrap</span>
-                      <span class="tag">HTML</span>
-                      <span class="tag">CSS</span>
-                      <span class="tag tag-violet">JavaScript</span>
-                    </div>
-                    <a href="https://lanceondo.github.io" class="btn btn-outline-ghost btn-sm">View Project <i
-                        class="bi bi-box-arrow-up-right"></i></a>
-                    <div>
-                      <img
-                        src="https://api.qrserver.com/v1/create-qr-code/?size=1500x1500&margin=10&data=https://lanceondo.github.io"
-                        class="py-4" id="qr">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6">
-                  <div class="glass-panel project-card p-4">
-                    <p class="info-label mb-2">Activity 01</p>
-                    <h3 class="h5 project-title">Bento Layout Activity</h3>
-                    <p class="muted">
-                      A bento layout website about south park characters.
-                    </p>
-                    <div class="d-flex flex-wrap gap-2 mb-3">
-                      <span class="tag">HTML</span>
-                      <span class="tag">CSS</span>
-                      <span class="tag">Bootstrap</span>
-                    </div>
-                    <a href="https://lanceondo.github.io/academics/bento" target="_blank"
-                      class="btn btn-outline-ghost btn-sm">View Project
-                      <i class="bi bi-box-arrow-up-right"></i></a>
-                    <div>
-                      <img
-                        src="https://api.qrserver.com/v1/create-qr-code/?size=1500x1500&margin=10&data=https://lanceondo.github.io/academics/bento"
-                        class="py-4" id="qr">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6">
-                  <div class="glass-panel project-card p-4">
-                    <p class="info-label mb-2">Activity 02</p>
-                    <h3 class="h5 project-title">Json Looping Activity</h3>
-                    <p class="muted">
-                      Using the previous activity as a base I made a website that loops south park characters with the
-                      use of Json.
-                    </p>
-                    <div class="d-flex flex-wrap gap-2 mb-3">
-                      <span class="tag">HTML</span>
-                      <span class="tag">CSS</span>
-                      <span class="tag">Bootstrap</span>
-                      <span class="tag tag-violet">JavaScript</span>
-                    </div>
-                    <a href="https://lanceondo.github.io/academics/activity2" target="_blank"
-                      class="btn btn-outline-ghost btn-sm">View Project
-                      <i class="bi bi-box-arrow-up-right"></i></a>
-                    <div>
-                      <img
-                        src="https://api.qrserver.com/v1/create-qr-code/?size=1500x1500&margin=10&data=https://lanceondo.github.io/academics/activity2"
-                        class="py-4" id="qr">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6">
-                  <div class="glass-panel project-card p-4">
-                    <p class="info-label mb-2">Midterms</p>
-                    <h3 class="h5 project-title">API</h3>
-                    <p class="muted">
-                      A wesite that showcases Magic: The Gathering cards using API.
-                    </p>
-                    <div class="d-flex flex-wrap gap-2 mb-3">
-                      <span class="tag">HTML</span>
-                      <span class="tag">CSS</span>
-                      <span class="tag">Bootstrap</span>
-                      <span class="tag tag-violet">JavaScript</span>
-                    </div>
-                    <a href="https://lanceondo.github.io/academics/API" target="_blank"
-                      class="btn btn-outline-ghost btn-sm">View Project <i class="bi bi-box-arrow-up-right"></i></a>
-                    <div>
-                      <img
-                        src="https://api.qrserver.com/v1/create-qr-code/?size=1500x1500&margin=10&data=https://lanceondo.github.io/academics/API"
-                        class="py-4" id="qr">
-                    </div>
-                  </div>
-                </div>
-
-              </div>
+              <div class="row g-4 mt-1" id="projects"></div>
             </div>
           </div>
 
@@ -302,6 +207,78 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    var BASE_URL = "https://lanceondo.github.io";
+
+    var projects = [
+      {
+        label: "Portfolio",
+        title: "Personal Portfolio Website",
+        description: "The site you're looking at right now built with Bootstrap 5 and a custom glassmorphism interface.",
+        tags: ["Bootstrap", "HTML", "CSS", "JavaScript"],
+        link: BASE_URL,
+        newTab: false,
+      },
+      {
+        label: "Activity 01",
+        title: "Bento Layout Activity",
+        description: "A bento layout website about south park characters.",
+        tags: ["HTML", "CSS", "Bootstrap"],
+        link: BASE_URL + "/academics/bento",
+        newTab: true,
+      },
+      {
+        label: "Activity 02",
+        title: "Json Looping Activity",
+        description: "Using the previous activity as a base I made a website that loops south park characters with the use of Json.",
+        tags: ["HTML", "CSS", "Bootstrap", "JavaScript"],
+        link: BASE_URL + "/academics/activity2",
+        newTab: true,
+      },
+      {
+        label: "Midterms",
+        title: "API",
+        description: "A wesite that showcases Magic: The Gathering cards using API.",
+        tags: ["HTML", "CSS", "Bootstrap", "JavaScript"],
+        link: BASE_URL + "/academics/API",
+        newTab: true,
+      },
+    ];
+
+    var elProjects = document.getElementById("projects");
+    var html = "";
+
+    for (var i = 0; i < projects.length; i++) {
+      var p = projects[i];
+
+      var tagsHtml = "";
+      for (var j = 0; j < p.tags.length; j++) {
+        var cls = p.tags[j] === "JavaScript" ? "tag tag-violet" : "tag";
+        tagsHtml += `<span class="` + cls + `">` + p.tags[j] + `</span>`;
+      }
+
+      var target = p.newTab ? ` target="_blank"` : "";
+      var qr = "https://api.qrserver.com/v1/create-qr-code/?size=1500x1500&margin=10&data=" + p.link;
+
+      html +=
+        `<div class="col-12 col-md-6">
+          <div class="glass-panel project-card p-4">
+            <p class="info-label mb-2">` + p.label + `</p>
+            <h3 class="h5 project-title">` + p.title + `</h3>
+            <p class="muted">` + p.description + `</p>
+            <div class="d-flex flex-wrap gap-2 mb-3">` + tagsHtml + `</div>
+            <a href="` + p.link + `"` + target + ` class="btn btn-outline-ghost btn-sm">View Project
+              <i class="bi bi-box-arrow-up-right"></i></a>
+            <div>
+              <img src="` + qr + `" class="py-4 qr" alt="QR code for ` + p.title + `">
+            </div>
+          </div>
+        </div>`;
+    }
+
+    elProjects.innerHTML = html;
+  </script>
 
 </body>
 
